@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#05070a" />
+<title>GYRO RACER · 显示器</title>
+<link rel="stylesheet" href="/css/display.css" />
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/three.module.js" } }
+</script>
+</head>
+<body class="dsp">
+  <canvas id="scene"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="speedo">
+      <svg viewBox="0 0 180 180" class="dial" id="dial">
+        <circle cx="90" cy="90" r="78" fill="none" stroke="#141a22" stroke-width="10"
+                stroke-dasharray="367.6 490" />
+        <circle id="arc" cx="90" cy="90" r="78" fill="none" stroke="#22d3ee" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="1 490" />
+      </svg>
+      <div class="speedo-num"><b id="hud-speed">0</b><small>km/h</small></div>
+    </div>
+    <div class="hud-right">
+      <div class="gear" id="hud-gear">N</div>
+      <div class="rpm-bar"><i id="rpm-fill"></i></div>
+      <div class="hud-stats">
+        <span>LAP <b id="hud-lap">–</b></span>
+        <span>TIME <b id="hud-time">0.0</b></span>
+        <span>BEST <b id="hud-best">–</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="net" class="net hidden">
+    <i class="led ok"></i><span id="net-text">手机已连接</span>
+    <span class="sep">·</span><span id="net-input">0 Hz</span>
+    <span class="sep">·</span><span id="net-lag">– ms</span>
+    <button id="btn-toggle-video" class="mini">视频回传</button>
+  </div>
+
+  <!-- 配对浮层 -->
+  <section id="lobby" class="lobby">
+    <div class="lobby-card">
+      <div class="brand"><span class="dot"></span>GYRO RACER</div>
+      <h1>把手机变成方向盘</h1>
+      <p class="lead">手机和这台机器连同一个 Wi-Fi（或打开手机热点让电脑连进去），然后用相机扫下面的二维码。</p>
+
+      <div class="pair">
+        <div class="qr-box" id="qr-box">
+          <div class="qr-skeleton">生成二维码…</div>
+        </div>
+        <div class="pair-side">
+          <div class="pair-code-label">配对码</div>
+          <div class="pair-code" id="pair-code">····</div>
+          <button class="copy" id="btn-copy">复制链接</button>
+          <ul class="checklist">
+            <li><b>1</b> 手机扫左侧二维码</li>
+            <li><b>2</b> iPhone 点「继续前往」信任本机证书</li>
+            <li><b>3</b> 手机上点「连接并开启体感」</li>
+            <li><b>4</b> 手机横持，点「归零」，然后踩油门</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="lobby-status" class="lobby-status">
+        <i class="led warn"></i><span>等待手机扫码…</span>
+      </div>
+
+      <div class="lan-list" id="lan-list"></div>
+
+      <div class="lobby-foot">
+        <button id="btn-start" class="btn-start" disabled>等待手机连接</button>
+        <button id="btn-solo" class="btn-ghost">键盘先玩玩（WASD / 方向键）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 掉线遮罩 -->
+  <div id="paused" class="paused hidden">
+    <div class="paused-card">
+      <h2 id="paused-title">已暂停</h2>
+      <p id="paused-text">手机连接断开，重新扫码或刷新手机页面即可继续。</p>
+      <div class="paused-actions">
+        <button id="btn-unpair" class="btn-ghost">断开手机并重新配对</button>
+        <button id="btn-resume-solo" class="btn-start small">键盘继续</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/display/main.js"></script>
+</body>
+</html>

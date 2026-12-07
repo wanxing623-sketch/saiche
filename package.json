@@ -1,0 +1,24 @@
+{
+  "name": "gyro-racer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "局域网双端赛车：手机陀螺仪当方向盘，主机当第一人称显示器（WebRTC 画面 + WebSocket 控制）",
+  "type": "module",
+  "main": "server/index.mjs",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "lan": "node server/index.mjs",
+    "http": "NO_TLS=1 node server/index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.187.0",
+    "ws": "^8.18.3"
+  }
+}
